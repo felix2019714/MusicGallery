@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https://art.local https://cache.local; script-src 'self'; style-src 'self' 'unsafe-inline'">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="stage.css">
+<link rel="stylesheet" href="adaptive.css">
+<link rel="stylesheet" href="player.css">
+<link rel="stylesheet" href="desktop.css">
+<link rel="icon" href="music-note.jpg">
+<title>MusicGallery</title>
+</head>
+<body>
+<header id="caption"><strong>MusicGallery</strong><div class="spacer"></div>
+<button data-window="min" aria-label="最小化"><svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg></button>
+<button data-window="max" aria-label="最大化"><svg viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" rx="1.3"/></svg></button>
+<button data-window="close" aria-label="关闭"><svg viewBox="0 0 16 16"><path d="m3 3 10 10M3 13 13 3"/></svg></button></header>
+<div id="resizeEdges" aria-hidden="true"></div>
+<svg class="maskDefs" width="0" height="0" aria-hidden="true"><defs>
+ <clipPath id="noteOutline" clipPathUnits="objectBoundingBox">
+  <path transform="scale(.00048828125)" d="M1027 371 Q1027 321 1074 321 H1091 Q1125 321 1135 355 C1182 513 1294 555 1393 645 C1563 800 1580 1027 1416 1225 C1399 1249 1366 1233 1380 1206 C1524 927 1354 761 1168 696 Q1149 690 1149 710 L1149 1412 C1149 1587 981 1725 789 1726 C586 1732 469 1595 535 1451 C597 1309 810 1207 1007 1274 Q1027 1280 1027 1259Z"/>
+ </clipPath>
+</defs></svg>
+<button id="navBackdrop" data-act="toggle" aria-label="关闭导航"></button><aside><div id="nav"></div><div id="status"></div></aside>
+<main>
+<div id="player">
+ <div class="transport" id="controls"></div>
+ <div id="now" class="glass">
+  <button id="art" data-act="openStage" aria-label="打开播放页与歌词"></button>
+  <div class="details">
+   <div id="name"></div>
+   <div class="timeline"><span id="elapsed">0:00</span><input aria-label="播放进度" id="progress" type="range" min="0" step="0.1" max="1" value="0"><span id="length">0:00</span></div>
+  </div>
+ </div>
+ <div id="audio"><button id="mute" data-act="mute" aria-label="静音"></button><input type="range" aria-label="音量" min="0" max="100" id="volume"><button id="queueBtn" data-act="queue" aria-label="待播清单"></button></div>
+</div>
+<div id="bar">
+ <button id="toggle" data-act="toggle" aria-label="切换侧栏"></button><h1 id="title"></h1>
+ <label class="glass" id="searchbox"><span></span><input id="search" placeholder="搜索音乐" maxlength="160" autocomplete="off" spellcheck="false"><button data-act="clear" aria-label="清除搜索"></button></label>
+ <div class="spacer"></div><div id="actions"></div>
+</div>
+<div id="columns" class="line"></div>
+<div id="body"><div id="rows"></div></div>
+<div id="selectbar" class="glass" hidden></div>
+</main>
+<section id="stage" hidden aria-label="正在播放">
+ <div id="backdrop" aria-hidden="true"></div>
+ <div id="scene">
+ <div id="stageBar"></div>
+ <div class="spread">
+  <div id="deck">
+   <div id="sleeve"></div>
+   <div id="meta"></div>
+   <div class="stageTime">
+    <input id="scrub" type="range" min="0" max="1" step="0.05" value="0" aria-label="播放进度">
+    <div><span id="since"></span><span id="until"></span></div>
+   </div>
+   <div id="stageControls" class="transport"></div>
+   <div class="level"><button data-act="mute" id="silence" aria-label="静音"></button><input type="range" min="0" max="100" id="gain" aria-label="音量"><button data-act="queue" id="upNext" aria-label="待播清单"></button></div>
+  </div>
+  <div id="versePanel">
+   <div id="prelude" hidden aria-label="前奏"><i></i><i></i><i></i></div><div id="verses" tabindex="0" aria-label="歌词"></div>
+   <button id="follow" data-act="follow" hidden>回到当前句</button>
+  </div>
+ </div>
+ </div>
+</section>
+<section id="drawer" hidden></section>
+<div id="menu" hidden></div><div id="toast" hidden></div>
+<dialog id="dialog"></dialog>
+<script src="host.js"></script><script src="art.js"></script><script src="duplicates.js"></script><script src="musicgallery.js"></script><script src="desktop.js"></script><script src="motion.js"></script><script src="stage.js"></script>
+</body></html>

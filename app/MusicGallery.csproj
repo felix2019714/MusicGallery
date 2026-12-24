@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <AssemblyName>MusicGallery</AssemblyName>
+    <Product>MusicGallery</Product>
+    <RootNamespace>MusicGallery</RootNamespace>
+    <OutputType>WinExe</OutputType>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>0.1.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <ApplicationIcon>MusicGallery.ico</ApplicationIcon>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3179.45"/>
+    <PackageReference Include="TagLibSharp" Version="2.3.0"/>
+    <!-- Use the same audio-only .NET assembly as before, without the WinUI video dependencies. -->
+    <PackageDownload Include="LibVLCSharp" Version="[3.9.4]"/>
+    <Reference Include="LibVLCSharp" HintPath="$(NuGetPackageRoot)\libvlcsharp\3.9.4\lib\net8.0\LibVLCSharp.dll" Private="true"/>
+    <Content Include="../web/*" Link="web/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"/>
+  </ItemGroup>
+</Project>
+
