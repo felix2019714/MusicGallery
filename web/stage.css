@@ -1,0 +1,60 @@
+#art:not(:disabled){transition:transform .2s}
+#art:not(:disabled):hover{transform:scale(1.08);box-shadow:0 3px 9px #0003}
+#stage{position:fixed;inset:0;z-index:2;isolation:isolate;overflow:hidden;color:#fff;--hover:#ffffff1c;--sub:#ffffffb5;--active:#ffffff40;--accent:#fff}
+#backdrop:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(114deg,#0a102622 0%,#0c0b1e55 48%,#0507187d),linear-gradient(#03031a24,transparent 42%,#09051450);pointer-events:none}
+.washLayer{position:absolute;inset:-19%;z-index:-2;overflow:hidden;filter:blur(75px) saturate(1.4);background:#46476e}
+.washLayer .cover{width:100%;height:100%;background:transparent;display:block;border-radius:0;animation:drift 32s ease-in-out infinite alternate}
+.washLayer .cover:nth-child(2){position:absolute;inset:-5% 0 0 30%;width:90%;height:120%;opacity:.58;mix-blend-mode:screen;animation:echo 38s ease-in-out infinite alternate}
+.washLayer svg,.washLayer img{object-fit:cover;transform:scale(1.6)}
+#backdrop{position:absolute;inset:0;z-index:-1;isolation:isolate;overflow:hidden;background:linear-gradient(125deg,#384561,#222335)}
+@keyframes drift{from{transform:rotate(-20deg) scale(1.2)}to{transform:rotate(24deg) scale(1.38) translateY(12%)}}
+@keyframes echo{from{transform:rotate(135deg)}to{transform:rotate(245deg) scale(1.42)}}
+#stageBar{position:absolute;z-index:1;top:17px;left:24px;right:24px;display:flex;align-items:center;gap:8px}
+#stageBar button,#meta button,#follow{border-radius:22px;padding:0 9px;min-width:36px;height:36px;font-size:13px;font-weight:500}
+#stageBar button:first-child{padding:0 13px 0 9px}
+#stageBar button.on,#follow{background:#ffffff1f;box-shadow:0 1px 0 #ffffff16 inset}
+.spread{position:absolute;inset:60px 7% 30px 8%;display:grid;grid-template-columns:44% 48%;gap:8%;align-items:center}
+#deck{margin:0 auto;width:min(100%,48vh,490px);min-width:0}
+#sleeve{width:100%;aspect-ratio:1;position:relative;border-radius:clamp(11px,1.2vw,20px);overflow:hidden;box-shadow:0 20px 56px #10091d56,0 4px 13px #10091d28}
+#sleeve:after{position:absolute;inset:0;content:"";border-radius:inherit;box-shadow:inset 0 0 0 1px #fff2}
+#sleeve .cover{width:100%;height:100%;display:block;border-radius:inherit;position:absolute;inset:0}
+
+#meta{display:flex;gap:8px;align-items:center;margin:clamp(14px,3vh,32px) 0 12px}
+#meta>div{flex:1;min-width:0}
+#meta strong{font-size:clamp(18px,1.75vw,28px);display:block;font-weight:650}
+#meta small{display:block;font-size:clamp(13px,1.25vw,19px);margin-top:2px;color:#fffafaad}
+#meta button{background:#ffffff18}
+.stageTime input{width:100%;display:block}
+.stageTime>div{display:flex;justify-content:space-between;color:#ffffffb0;font-size:12px;font-variant-numeric:tabular-nums}
+#stage input[type=range]{background-size:100% 4px;opacity:.9}
+#stage input[type=range]::-webkit-slider-thumb{height:9px;width:9px;opacity:0;transition:opacity .2s}
+#stage input:hover::-webkit-slider-thumb,#stage input:focus-visible::-webkit-slider-thumb{opacity:1}
+#stageControls{justify-content:space-between;gap:0;margin:clamp(2px,1.2vh,16px) -5px 0}
+#stageControls button{height:44px;min-width:36px;border-radius:26px}
+#stageControls button.active{color:#fff;background:#fff2}
+#stageControls button:nth-child(2) svg,#stageControls button:nth-child(4) svg{width:29px;height:29px}
+#stageControls button:nth-child(3) svg{width:37px;height:37px}
+.level{display:flex;align-items:center;gap:12px;margin:clamp(6px,1.8vh,21px) -6px 0;opacity:.76}
+.level input{flex:1}
+#versePanel{height:100%;min-width:0;min-height:0;position:relative;display:flex;flex-direction:column}
+#verses{outline:0;flex:1;min-height:0;overflow:auto;scrollbar-width:none;mask-image:linear-gradient(to bottom,transparent,#000 17%,#000 80%,transparent);padding:0 6% 0 2%;overscroll-behavior:contain;overflow-anchor:none}
+#verses .lineText{display:block;cursor:pointer;padding:.44em .15em;white-space:pre-wrap;word-break:break-word;line-height:1.4;letter-spacing:.002em;font-weight:700;font-size:clamp(24px,2.82vw,50px);color:#ffffff67;transform:scale(.935);transform-origin:0 50%;transition:color .45s,filter .45s,transform .55s cubic-bezier(.17,.9,.3,1),opacity .45s;filter:blur(2.1px);opacity:.72}
+#verses .lineText.near{filter:blur(.75px);opacity:1}
+#verses .lineText.current{color:#fff;filter:none;transform:scale(1);opacity:1;text-shadow:0 2px 30px #ffffff24}
+#verses.browse .lineText{color:#ffffffa6;opacity:1;filter:none}
+#verses.browse .lineText.current{color:white}
+#verses .lineText small{font-size:.6em;font-weight:500;color:inherit;display:block;margin-top:.16em;opacity:.84}
+#verses.plain{padding-block:9vh;user-select:text}
+#verses.plain .lineText{font-weight:600;font-size:clamp(20px,2.05vw,34px);color:#ffffffe6;filter:none;transform:none;cursor:text;opacity:1;padding-block:.3em}
+#follow{position:absolute;right:8%;bottom:9%;backdrop-filter:blur(15px);background:#241c33a8;padding:0 16px}
+.noWords{height:100%;display:flex;flex-direction:column;gap:17px;align-items:center;justify-content:center;color:#ffffffb0;font-size:17px}
+.noWords button{color:white;font-size:13px;background:#ffffff15;border-radius:20px;padding:0 15px}
+#stage.artOnly .spread{display:flex;justify-content:center}
+#stage.artOnly #versePanel{display:none}
+#stage.artOnly #deck{width:min(49vh,520px)}
+#dialog label.query{display:block;margin:10px 0;font-size:13px;color:var(--sub)}
+#dialog label.query input{margin-top:5px;color:var(--ink)}
+@media(max-width:980px){.spread{inset:55px 4% 24px 6%;gap:6%;grid-template-columns:43% 51%}#stageBar{top:10px;left:14px;right:14px}#verses .lineText{font-size:clamp(21px,2.9vw,29px)}}
+@media(max-height:690px){#deck,#stage.artOnly #deck{width:min(100%,calc(100vh - var(--cap) - 290px),420px)}#stageBar{top:8px}#meta{margin:12px 0 5px}#meta strong{font-size:18px}#meta small{font-size:13px}.spread{top:50px;bottom:18px}#stageControls{margin-top:1px}.level{margin-top:4px}}
+@media(max-height:555px){#deck,#stage.artOnly #deck{width:230px}#sleeve{width:calc(100vh - var(--cap) - 248px);max-width:230px;margin:auto}#stageControls button{height:34px}#stageControls button:nth-child(3) svg{width:28px;height:28px}#stageControls button:nth-child(2) svg,#stageControls button:nth-child(4) svg{width:22px;height:22px}.level{margin-top:0}#meta{margin-top:7px}#verses .lineText{font-size:22px}}
+@media(prefers-reduced-motion:reduce){#stage,#stage *,#verses .lineText{transition:none;animation:none}}

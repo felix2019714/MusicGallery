@@ -1,0 +1,41 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.musicgallery.player'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.musicgallery.player'
+        minSdk 26
+        targetSdk 36
+        testInstrumentationRunner 'com.musicgallery.player.LookupChecks'
+        versionCode 7
+        versionName '0.1.6'
+    }
+    sourceSets.main.assets.srcDir '../../web'
+    buildFeatures { buildConfig true }
+    buildTypes {
+        preview {
+            initWith release
+            signingConfig signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    packaging { jniLibs { useLegacyPackaging true } }
+}
+
+dependencies {
+    // Audio playback only. Renderer discovery and AndroidX video views are unused.
+    def offline = file('../../.build/vlc-3.6.5.aar')
+    if (offline.exists()) {
+        if (offline.withInputStream { java.security.MessageDigest.getInstance('SHA-256').digest(it.bytes).encodeHex().toString() } !=
+                '6a15a1f7acd0738a31acce0c7e5eb6f5f340b62e6b64d8f83df547da56a44b47') {
+            throw new GradleException('Unexpected LibVLC archive digest')
+        }
+        implementation files(offline)
+    } else {
+        implementation('org.videolan.android:libvlc-all:3.6.5') { transitive = false }
+    }
+}

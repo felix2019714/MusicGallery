@@ -1,0 +1,164 @@
+/* Native WebView fills the window, including the caption and sizing edges. */
+body{--cap:34px;padding:var(--cap) 6px 6px}
+body.fullscreen{--cap:0px;padding:0}
+#caption{position:fixed;inset:0 0 auto;height:var(--cap);z-index:7;display:flex;align-items:center;app-region:drag;-webkit-app-region:drag;color:var(--ink);transition:color .18s}
+#caption strong{padding-left:18px;font-size:14px}
+#caption button{app-region:no-drag;-webkit-app-region:no-drag;width:46px;height:100%;border-radius:0}
+#caption button:last-child:hover{background:#cc243d;color:white}
+#caption svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.1}
+body:has(#stage:not([hidden])) #caption{color:#fff}
+body:has(#stage:not([hidden])) #caption strong{visibility:hidden}
+#scene{position:absolute;inset:var(--cap) 0 0}
+#resizeEdges div{position:fixed;z-index:10;touch-action:none}
+#resizeEdges .w,#resizeEdges .e{top:9px;bottom:9px;width:5px}
+#resizeEdges .n,#resizeEdges .s{left:9px;right:9px;height:5px}
+#resizeEdges .nw,#resizeEdges .ne,#resizeEdges .sw,#resizeEdges .se{width:9px;height:9px}
+#resizeEdges :is(.nw,.n,.ne){top:0}
+#resizeEdges :is(.sw,.s,.se){bottom:0}
+#resizeEdges :is(.nw,.w,.sw){left:0}
+#resizeEdges :is(.ne,.e,.se){right:0}
+.fullscreen #caption,.fullscreen #resizeEdges,.maximized #resizeEdges{display:none}
+#now:focus-within,#art:focus{outline:none}
+#art:focus-visible{box-shadow:0 0 0 2px var(--sub)}
+#name{min-width:0}
+#name .crawl{min-width:0;overflow:hidden;white-space:nowrap;max-width:100%}
+#name .crawl>span{display:block;width:max-content}
+#name small.crawl{flex-shrink:1.25}
+.disclosure{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;color:var(--sub);background:var(--hover)}
+.disclosure svg{transform:rotate(-90deg)}
+.disclosure.expanded svg{transform:none}
+.disclosure path{stroke-width:2.35}
+#stage{animation:none}
+@media(max-aspect-ratio:26/25){
+#stageBar button[data-act=stageMenu],#stageBar button:first-child{
+ height:40px;min-width:40px;width:40px;border-radius:50%;padding:0;background:#ffffff17;
+ border:1px solid #ffffff35;backdrop-filter:blur(18px) saturate(140%);
+ box-shadow:0 2px 12px #08081c0b,inset 0 1px 1px #ffffff18;transition:background-color .12s,transform .12s
+}
+#stageBar button:is([data-act=stageMenu],:first-child):hover{background:#ffffff30}
+#stageBar button:is([data-act=stageMenu],:first-child):active{opacity:1;background:#ffffff59;transform:scale(.93)}
+}
+#actions [data-act=playall]{width:32px;min-width:32px;padding:0!important}
+#stageBar button,#stageControls button,#meta button,.level button,#controls button{
+ padding:0;aspect-ratio:1;min-width:0;border-radius:50%;transition:background-color .16s,transform .16s
+}
+#stageBar button,#meta button,.level button{width:36px;height:36px}
+#controls button{width:36px;height:36px}
+#stageControls button{height:44px;width:44px;min-width:44px}
+#stageControls button:active,#controls button:active{transform:scale(.93)}
+#stageControls .wordsButton{display:none}
+#menu.compact{
+ min-width:0;width:min(194px,calc(100vw - 28px));padding:5px;border-radius:19px;
+ background:linear-gradient(130deg,#ffffff16,#ffffff06),#17151c55;backdrop-filter:blur(32px) saturate(165%);
+ border:1px solid #ffffff38;box-shadow:inset 0 1px 1px #ffffff12,0 8px 30px #0002;color:white;--hover:#ffffff24
+}
+#menu.compact button{height:40px;border-radius:13px;gap:10px}
+#menu.compact svg{width:17px}
+#stage.transitioning,#stage.transitioning #scene{pointer-events:none}
+#stage.transitioning{will-change:clip-path}
+@media(max-aspect-ratio:26/25){
+ #stage.transitioning{backdrop-filter:blur(25px) saturate(140%);background:color-mix(in srgb,var(--sheet) 82%,transparent)}
+}
+.pillGhost{position:absolute;top:0;display:flex;align-items:center;gap:20px;color:var(--ink);font-size:14px;line-height:1.3;font-weight:600}
+.pillGhost div{min-width:0;flex:1}
+.pillGhost .crawl{display:block;white-space:nowrap;overflow:hidden}
+.pillGhost small{color:inherit;font-weight:400}
+.pillGhost svg{width:22px;display:block}
+.pillGhost svg.skipPair{width:29px}
+#stageControls .wordsButton{order:-1}
+#stage.transitioning #sleeve{animation:none;will-change:transform}
+#stage.transitioning #sleeve .cover{animation:none}
+#stage.changing #sleeve{will-change:transform}
+#stage.changing #meta{z-index:2}
+#stage.artOnly.changing #versePanel{display:flex;position:absolute;inset:0;height:auto;pointer-events:none}
+@media(max-width:965px){
+ #controls button{width:30px;height:30px}
+}
+@media(max-height:590px){
+ #stageControls button{width:34px;min-width:34px;height:34px}
+ #stageBar button:is([data-act=stageMenu],:first-child){width:35px;height:35px;min-width:35px}
+}
+@media(max-width:800px),(max-aspect-ratio:26/25){
+ body aside,body.fold aside,body.navOpen aside{
+  position:fixed;inset:var(--cap) auto 0 0;display:flex;z-index:4;margin:0;width:min(258px,82vw);
+  background:var(--sheet);backdrop-filter:blur(30px);padding:12px 4px;border-radius:0 16px 16px 0;
+  transform:translateX(-102%);visibility:hidden;transition:transform .29s cubic-bezier(.22,.74,.24,1),visibility 0s .29s
+ }
+ body.navOpen aside{visibility:visible;transform:translateX(0);transition-delay:0s;box-shadow:6px 0 30px #0003}
+ body aside #nav,body.navOpen #nav{padding:0 10px}
+ body #navBackdrop,body.navOpen #navBackdrop{
+  display:block;position:fixed;inset:var(--cap) 0 0 0;z-index:3;background:#10101855;width:100%;height:auto;opacity:0;
+  pointer-events:none;visibility:hidden;transition:opacity .25s,visibility 0s .29s
+ }
+ body.navOpen #navBackdrop{opacity:1;pointer-events:auto;visibility:visible;transition-delay:0s}
+}
+@media(max-aspect-ratio:26/25){
+ #stageControls [data-act=shuffle]{display:none}
+ #stageControls .wordsButton{display:inline-flex;color:#ffffffb8}
+ #stageControls .wordsButton.on{background:#fff2;color:#fff}
+ #stageControls .wordsButton svg{width:58%;height:58%}
+ #stageControls button:nth-child(2) svg,#stageControls button:nth-child(4) svg{width:65%;height:65%}
+ #stageControls button:nth-child(3) svg{width:84%;height:84%}
+ #stage.artOnly .spread{grid-template-rows:auto minmax(0,1fr) auto auto auto}
+ #stage.artOnly #sleeve{width:min(100%,calc(100vh - var(--cap) - 304px),510px);margin:0 auto}
+ #stage.artOnly #meta{align-self:center}
+ #stage:is(.artOnly,:not(.artOnly)) #stageControls{margin-top:clamp(2px,calc(5vh - 31px),20px)}
+ #stage #deck .level{margin-top:clamp(5px,calc(6vh - 32px),24px)}
+ #stage.artOnly .stageTime{margin-top:6px}
+ #stage:not(.artOnly) #sleeve{width:clamp(50px,min(19vw,10vh),118px)}
+ #stage #stageControls{max-width:100%}
+ #stage .spread{left:7%;right:7%}
+}
+@media(max-height:590px) and (max-aspect-ratio:26/25){
+ #stage.artOnly #sleeve{width:min(100%,calc(100vh - var(--cap) - 210px))}
+ #stage.artOnly .level{display:none}
+ #stage.artOnly #meta{margin:5px 0}
+}
+@media(prefers-reduced-motion:reduce){
+ body aside,body.fold aside,body.navOpen aside,body #navBackdrop,body.navOpen #navBackdrop,#caption{transition:none}
+}
+/* Keep library navigation underneath the player, even on the breakpoint frame. */
+body:has(#stage:not([hidden])) :is(aside,#navBackdrop){
+ z-index:0!important;transition:none!important;pointer-events:none
+}
+@media(max-width:800px),(max-aspect-ratio:26/25){
+ body:has(#stage:not([hidden])) :is(aside,#navBackdrop){visibility:hidden!important}
+}
+#stage:not([hidden]) + #drawer{
+ top:auto;right:clamp(10px,2vw,28px);bottom:clamp(12px,3vh,32px);
+ width:min(288px,calc(100vw - 24px));max-height:min(368px,62vh);padding:9px 7px 8px;
+ border-radius:20px;border:1px solid #ffffff38;color:white;--sub:#ffffffbf;--hover:#ffffff1f;--accent:#fff;
+ background:linear-gradient(145deg,#ffffff16,#ffffff03),#15142359;
+ backdrop-filter:blur(32px) saturate(165%);box-shadow:inset 0 1px 1px #ffffff18,0 12px 34px #07071435
+}
+#stage:not([hidden]) + #drawer header{flex:none;padding:0 0 6px 8px;gap:4px}
+#stage:not([hidden]) + #drawer h2{font-size:15px}
+#stage:not([hidden]) + #drawer button{height:28px;padding:0 7px;font-size:12px;border-radius:14px;color:white}
+#stage:not([hidden]) + #drawer [data-act=queue]{width:28px;padding:0}
+#stage:not([hidden]) + #drawer .qlist{min-height:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
+#stage:not([hidden]) + #drawer .qrow{padding:0 6px;font-size:13px;border-radius:12px}
+#stage:not([hidden]) + #drawer .qrow small{font-size:11.5px;color:var(--sub)}
+#stage:not([hidden]) + #drawer .qrow.playing{background:#ffffff26;font-weight:600}
+#stage:not([hidden]) + #drawer .qrow .cover{height:32px;width:32px;border-radius:7px}
+/* Keep the active lyric readable during live calibration. */
+#dialog:has(.lyricAdjust){
+ width:min(354px,calc(100vw - 24px));padding:17px 18px;border-radius:20px;
+ margin:auto auto clamp(10px,4vh,40px) clamp(12px,5vw,84px);
+ background:linear-gradient(145deg,#ffffff16,#ffffff04),#12121d99;
+ backdrop-filter:blur(32px) saturate(155%);border:1px solid #ffffff35;
+ color:white;--sub:#ffffffbc;--glass:#ffffff19;--line:#ffffff28;--hover:#ffffff26
+}
+#dialog:has(.lyricAdjust)::backdrop{background:transparent}
+#dialog:has(.lyricAdjust) h2{margin-bottom:3px}
+#dialog:has(.lyricAdjust) p{font-size:12px;margin:0 0 12px;line-height:1.5}
+#dialog:has(.lyricAdjust) .footer{margin-top:12px}
+.lyricAdjust{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;margin-bottom:10px}
+.cueHeading{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:13px}
+.cueNow{height:28px;border-radius:14px;background:#ffffff17;padding:0 10px;font-size:12px;font-weight:600}
+.cueNow:disabled{display:none}
+.lyricAdjust input{min-width:0;color:white;background:#0002;padding:0 4px;text-align:center;font-size:16px;font-variant-numeric:tabular-nums;border-radius:11px}
+.lyricAdjust .secondary{padding:0 13px}
+.timingReset{margin-right:auto;padding:0 10px;border-radius:17px;color:var(--sub)}
+@media(max-aspect-ratio:26/25),(max-width:720px){
+ #dialog:has(.lyricAdjust){margin:auto auto 12px}
+}

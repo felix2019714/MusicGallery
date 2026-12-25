@@ -1,0 +1,302 @@
+body,body.fullscreen{--cap:0px;padding:0;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+#caption,#resizeEdges{display:none}
+#bar{padding-block:5px}
+#bar button,#searchbox{min-height:36px}
+#body{scrollbar-gutter:auto}
+#verses::-webkit-scrollbar,#body::-webkit-scrollbar,.qlist::-webkit-scrollbar{display:none}
+#body,#stage #verses,.qlist{scrollbar-width:none}
+#menu button{height:42px}
+#scanStrip{display:flex;align-items:center;justify-content:space-between;padding:3px 14px;font-size:13px;background:var(--tint)}
+#scanStrip button{color:var(--accent)}
+.qrow .cover{touch-action:none}
+.row .star,.row .quick{height:44px;opacity:.85}
+.row:not(.selected):not(.playing):hover,.qrow:not(.playing):hover{background:revert}
+.row.alt:not(.selected):not(.playing):hover{background:var(--stripe)}
+.row:active:not(.selected),.qrow:active{background:var(--hover)}
+.row .songText small{font-size:12px}
+.row{font-size:14px}
+#nav .nav{min-height:43px}
+#nav .nav.sub{min-height:38px}
+#stageControls button,.level button{touch-action:manipulation}
+input[type=range]{touch-action:none;height:24px}
+input[type=range]::-webkit-slider-thumb{width:14px;height:14px}
+.empty .primary,.empty .links button,dialog button{min-height:42px}
+.pref>div:first-child{overflow-wrap:anywhere}
+#drawer .qrow button{min-width:36px;height:40px}
+#stage:not([hidden]) + #drawer{width:min(355px,calc(100vw - 24px))}
+@media(max-width:610px){
+ .line{grid-template-columns:27px minmax(65px,1fr) 39px 36px 36px}
+ .song .cover{width:36px;height:36px;flex-shrink:0}
+ #columns{margin-right:6px}
+ #body{margin:0 0 0 4px}
+ #selectbar button{padding-inline:4px}
+ #searchbox:focus-within{position:absolute;left:44px;right:9px;width:auto;max-width:none;background:var(--card);z-index:2}
+}
+@media(max-height:440px){
+ #stage .stageTime{margin:0}
+ #stageBar{top:2px}
+ #stage #deck #sleeve{max-height:calc(100vh - 199px);max-width:calc(100vh - 199px)}
+ #stage #meta{margin:3px 0}
+ #stage.artOnly .level{display:none}
+}
+@media(max-height:410px) and (max-width:700px){
+ #stage:not(.artOnly) .spread{grid-template-rows:auto minmax(60px,1fr) auto auto;inset:40px 5% 4px}
+}
+/* Android WebView can ignore selectors containing :has on older tablets. */
+:root{--safe-top:0px;--safe-bottom:0px;--safe-left:0px;--safe-right:0px}
+:root body{padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left)}
+body #scene{inset:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left)}
+#caption,#resizeEdges,#pickedCount,.pickBox,#stageBar [data-act=stageFull]{display:none}
+:focus,:focus-visible,.glass:focus-within,#sleeve:focus-visible,#art:focus-visible{outline:none!important}
+#art:focus-visible,#art:hover{box-shadow:none;transform:none}
+#searchbox:focus-within,select:focus,dialog input:focus{border-color:var(--sub)}
+button:focus-visible,select:focus-visible{background-color:var(--hover)}
+#actions{gap:7px}
+#actions button.glass,#actions button[data-act=playall],#actions button[data-act=sort]{
+ width:38px;min-width:38px;height:38px;padding:0!important;border-radius:50%;gap:0;display:grid;place-items:center
+}
+#actions .optlabel{display:none}
+#actions button svg{width:19px;height:19px}
+#actions button[data-act=playall] svg{width:17px;height:17px}
+#actions button[data-act=sort] path{stroke-width:2.25}
+#menu[data-source=sort]{width:min(216px,90vw);max-height:calc(100vh - var(--safe-top) - var(--safe-bottom) - 70px)}
+body.nativeStage #menu.compact{
+ backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%);
+ background:linear-gradient(130deg,#ffffff20,#ffffff08),#15132073;
+ border:1px solid #ffffff38;box-shadow:inset 0 1px 1px #ffffff14,0 8px 28px #0002
+}
+body.nativeStage #menu.compact{width:min(216px,calc(100vw - 24px));padding:6px;border-radius:20px}
+body.nativeStage #menu.compact button{height:40px}
+body.nativeStage #stage:not([hidden]) + #drawer{
+ height:min(368px,62vh);
+ -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+ background:linear-gradient(130deg,#ffffff17,#ffffff05),#191926f5
+}
+/* WebView can retain :hover until the next tap. Only paint while pressed. */
+.transport button:is([data-act=prev],[data-act=next]):not(:active){background-color:transparent}
+.transport button:is([data-act=prev],[data-act=next]):active{background-color:var(--hover)}
+body.nativeStage #drawer .qlist{flex:1;min-height:0}
+#toast{bottom:calc(20px + var(--safe-bottom));pointer-events:none}
+#drawer{bottom:calc(10px + var(--safe-bottom))}
+#stage:not([hidden]) + #drawer{bottom:calc(12px + var(--safe-bottom));right:calc(12px + var(--safe-right))}
+#dialog{max-height:calc(100vh - var(--safe-top) - var(--safe-bottom) - 24px)}
+#dialog:has(.lyricAdjust){margin-bottom:calc(12px + var(--safe-bottom))}
+body #navBackdrop,body.navOpen #navBackdrop,body aside,body.navOpen aside{padding-top:max(10px,var(--safe-top));padding-bottom:max(10px,var(--safe-bottom))}
+@media(max-aspect-ratio:26/25){
+ body:not(.hasSong) #player,body #player #audio,body #player .timeline,
+ body #player #controls button[data-act=repeat],body #player #controls button[data-act=shuffle]{display:none}
+ body #player #controls button[data-act=prev]{display:inline-flex}
+ body #player{
+   --pill-height:clamp(59px,8vh,68px);height:var(--pill-height);width:min(92%,540px);gap:5px;
+   /* The first pixel of the cover lines up with the tangent of the end cap. */
+   padding-inline:calc(var(--pill-height) / 2 - 1px) 8px
+ }
+ body #player #now{gap:clamp(7px,2.6vw,13px);min-width:0;padding:0}
+ body #player #now #art{display:grid;width:clamp(36px,5.4vh,44px);height:auto;border-radius:9px}
+ body #player #now #art:hover{transform:none;box-shadow:none}
+ body #player #name{align-items:stretch;text-align:left;gap:2px}
+ body #player #name small{font-size:12px;color:var(--sub)}
+ body #player #controls{gap:1px}
+ body #player #controls button{width:clamp(35px,10vw,46px);height:44px}
+ body #player #controls button svg{width:23px;height:23px}
+ body #player #controls [data-act=next] svg:first-child{display:block}
+ body #player #controls [data-act=next] .skipPair{display:none}
+ body.hasSong main #body{padding-bottom:0;scroll-padding-bottom:112px}
+ body.hasSong #rows{margin-bottom:112px}
+ body.hasSong #rows .settings{padding-bottom:42px}
+ body.hasSong #toast{bottom:calc(103px + var(--safe-bottom))!important}
+}
+body.picking #player,body.arranging #player,body.picking #columns,body.arranging #columns,
+body.picking #title,body.picking #searchbox,body.picking #actions,body.arranging #searchbox,
+body.arranging #actions button:not([data-act=sort]),.picking .row .quick,.picking .row .star,
+.arranging .row .quick,.arranging .row .star{display:none}
+body.arranging #bar .spacer{display:block}
+body.arranging #actions [data-act=sort]{background:var(--tint);color:var(--accent)}
+body.arranging #rows{margin-bottom:24px}
+body.arranging .row,body.picking .row{cursor:pointer}
+body.arranging .row:after{content:"";grid-column:-2;justify-self:center;width:16px;height:7px;border-block:2px solid var(--sub);opacity:.74}
+body.reordering .row:not(.lifted){transition:transform .16s ease-out}
+body .row.vacant{visibility:hidden}
+body .row.lifted{position:fixed;top:0;z-index:12;pointer-events:none;box-shadow:0 10px 30px #0005;background:var(--card)!important;will-change:transform}
+body.picking #pickedCount{display:block;font-weight:600;font-size:16px}
+body.picking #toggle svg,body.arranging #toggle svg{display:none}
+body.picking #toggle:before{content:"×";font-size:25px;font-weight:400}
+body.arranging #toggle:before{content:"‹";font-size:29px}
+body.picking #rows{margin-bottom:86px}
+.picking .pickBox{
+ display:grid;place-items:center;grid-column:-2;justify-self:center;width:19px;height:19px;
+ border:1.5px solid var(--fade);border-radius:5px;color:transparent
+}
+.picking .selected .pickBox{color:white;background:var(--accent);border-color:var(--accent)}
+.picking .row .right:not(.count),.arranging .row .right:not(.count){grid-column:-4}
+.picking .row.selected{background:var(--field)}
+body.picking main #selectbar{ 
+ left:0;bottom:0!important;width:100%;max-width:none;transform:none;gap:2px;padding:6px 3px;
+ border-radius:0;border-width:1px 0 0;background:var(--card);backdrop-filter:none;z-index:3
+}
+#selectbar button{height:52px;min-width:0;flex:1;flex-direction:column;padding:0;gap:5px;font-size:clamp(10px,2.85vw,13px)}
+body.picking #toast{bottom:calc(78px + var(--safe-bottom))}
+@media(min-width:620px){#selectbar button{flex-direction:row;gap:9px}}
+@media(max-width:370px){#actions{gap:3px}#actions .glass{width:35px!important;min-width:35px!important;height:35px!important}}
+#stage #sleeve{outline:0!important;z-index:2;transform-origin:0 0}
+#stage #stageBar{z-index:4}
+#stage #stageBar button{backdrop-filter:none}
+body.arranging .row .song,body.picking .row .song{min-width:0}
+body.arranging .row *,body.picking .row *{pointer-events:none}
+#stage .level input{height:28px}
+@media(min-aspect-ratio:26/25) and (max-height:500px){
+ #stage #scene .spread{inset:38px 5% 6px;display:grid;grid-template-columns:43% 52%;grid-template-rows:1fr;gap:5%;align-items:center}
+ #stage #scene .spread #deck{display:block;width:min(100%,270px);margin:auto}
+ #stage.artOnly #scene .spread{display:flex;justify-content:center}
+ #stage #scene #deck #sleeve{
+    --edge:clamp(54px,calc(100vh - var(--safe-top) - var(--safe-bottom) - 231px),240px);
+    width:var(--edge);height:var(--edge);max-width:100%;margin:0 auto;border-radius:11px
+ }
+ #stage #scene #deck #meta{margin:3px 0 0;min-height:33px}
+ #stage #scene #meta strong{font-size:15px}
+ #stage #scene #meta small{font-size:11px;margin-top:0}
+ #stage #scene #deck .stageTime{margin:0;font-size:11px}
+ #stage #scene #deck #stageControls{margin:0 auto;width:100%;height:34px}
+ #stage #scene #deck .level{display:flex;margin:0;height:31px}
+ #stage:not(.artOnly) #scene #versePanel{grid-area:1/2;min-height:0}
+ #stage #scene #verses .lineText{font-size:clamp(18px,5.3vh,25px);filter:none}
+ #stage #stageBar{top:2px}
+}
+.row{contain:layout paint style}
+#body{overscroll-behavior:contain}
+@media(max-aspect-ratio:26/25){
+ body #player{backdrop-filter:none;background:#292a32f5}
+ :root[data-theme=light] body #player{background:#fffffff5}
+ body #player #now{background:none}
+}
+body #rows{isolation:isolate}
+body #rows .row .cover img{object-fit:cover}
+body.hasSong main #body{overscroll-behavior:contain}
+#player #now .details{overflow:hidden}
+body #player #controls [data-act=prev]{color:var(--ink)}
+body.picking #toggle,body.arranging #toggle{min-width:38px}
+body #stage .level button:focus-visible{outline:none}
+#body.fastList .row{touch-action:none}
+/* Header and cells share one grid, including the cover offset before the title. */
+main{--list-edge:clamp(8px,1.4vw,18px);--song-inset:46px}
+main #body,main #columns{margin-inline:var(--list-edge)}
+main #rows{margin-right:0}
+main .row{left:0;right:0}
+.line .song{gap:10px}
+.line .song .cover{width:36px;height:36px;flex:none}
+#columns button:first-child{justify-self:start;margin-left:var(--song-inset)}
+#columns center{display:grid;place-items:center}
+.line .star,.line .quick{justify-self:stretch;padding:0}
+body .line{grid-template-columns:minmax(0,2.2fr) minmax(0,1.12fr) minmax(0,1.26fr) minmax(0,.8fr) 62px 52px 36px 36px}
+@media(max-width:1140px){body .line{grid-template-columns:minmax(0,2fr) 1.15fr 1.2fr 61px 48px 36px 36px}}
+@media(max-width:965px){body .line{grid-template-columns:minmax(0,1.7fr) 1fr 1fr 50px 36px 36px}}
+@media(max-width:830px){body .line{grid-template-columns:minmax(0,1.6fr) 1fr 50px 36px 36px}}
+@media(max-width:610px){body .line{grid-template-columns:minmax(0,1fr) 47px 36px 36px}}
+/* Only controls and text are drawn by WebView during playback. */
+/* Keep the virtualized library laid out while the player is open. Fade a
+   single backdrop instead of discarding the entire page on the first frame. */
+body,body.solid{background:transparent}
+#libraryPlane{
+ display:flex;position:absolute;inset:0;padding:inherit;will-change:opacity;
+ background:linear-gradient(var(--top),transparent 35%),radial-gradient(ellipse at 15% 38%,var(--sky),transparent 60%),radial-gradient(ellipse at 85% 90%,var(--haze),transparent 70%),var(--bg)
+}
+body.solid #libraryPlane{background:var(--bg)}
+body.nativeStage #libraryPlane{opacity:0;pointer-events:none}
+#stage.preparing[hidden]{display:block!important;pointer-events:none;z-index:-1}
+#stage.preparing #sleeve{box-shadow:none}
+#stage.preparing #sleeve:after{display:none}
+#stage.artOnly:not(.changing) #scene #versePanel .lineText{filter:none!important;transition:none!important}
+body.nativeStage #stage.transitioning #scene{pointer-events:none}
+body.nativeStage #stage{background:none!important;isolation:auto}
+body.nativeStage #backdrop{display:none}
+body.nativeStage #stage #scene #sleeve{box-shadow:none;will-change:auto}
+body.nativeStage #sleeve:after{display:none}
+body.nativeStage #stage #meta,body.nativeStage #stage.transitioning{will-change:auto;backdrop-filter:none}
+#stage #stageBar button:is(:first-child,[data-act=stageMenu]){backdrop-filter:none}
+#stage #stageTransport{position:relative;z-index:4;align-self:end}
+#stage #verses{overscroll-behavior:contain}
+/* Keep the first line of each cue in the same reading band, including
+   translated and multi-line cues. Never scroll the viewport in timed mode. */
+#stage #versePanel{--lyric-focus:20%}
+#stage #verses.timed{
+ overflow:hidden;overflow:clip;touch-action:none;
+ -webkit-mask-image:linear-gradient(transparent,#000 18%,#000 76%,transparent);
+ mask-image:linear-gradient(transparent,#000 18%,#000 76%,transparent)
+}
+#lyricTrack{position:relative;top:var(--lyric-focus);transform:translate3d(0,0,0)}
+#stage #prelude{top:calc(var(--lyric-focus) - 14px)}
+#stage #scene #verses.timed #lyricTrack .lineText{
+ transform:none;padding-block:.4em;line-height:1.32;opacity:1;
+ color:#ffffff80;filter:none;transition:filter .32s,color .32s,opacity .32s
+}
+#stage #scene #verses.timed:not(.browse) #lyricTrack .lineText:not(.current){
+ filter:blur(1.45px);color:#ffffff70;opacity:.74
+}
+#stage #scene #verses.timed:not(.browse) #lyricTrack .lineText.near{
+ filter:blur(1.35px);color:#ffffff78;opacity:.84
+}
+#stage #scene #verses.timed #lyricTrack .lineText.current{color:white;filter:none;opacity:1}
+#stage #verses.timed .current .primaryText{color:#ffffffa6}
+#stage #verses.timed.browse #lyricTrack .lineText:not(.current){color:#ffffffbd}
+@media(max-aspect-ratio:26/25){#stage #versePanel{--lyric-focus:17%}}
+@media(max-aspect-ratio:26/25) and (max-width:520px) and (min-height:660px){
+ #stage #versePanel{--lyric-focus:15%}
+ #stage #scene #verses.timed #lyricTrack .lineText{font-size:clamp(23px,min(7.35vw,3.6vh),32px)}
+}
+@media(prefers-reduced-motion:reduce){#stage #scene #verses.timed #lyricTrack .lineText{transition:none}}
+@media(max-aspect-ratio:26/25){
+ #stage #scene .spread{display:grid;grid-template-rows:auto minmax(0,1fr) auto;align-items:center}
+ #stage #scene #deck{display:contents}
+ #stage #scene #stageTransport{grid-area:3/1/4/-1;min-width:0;width:100%;display:flex;flex-direction:column;contain:layout style}
+ #stage #scene #stageTransport .stageTime{margin:6px 0 0}
+ #stage #scene #stageTransport #stageControls{width:min(100%,410px);margin:clamp(2px,calc(5vh - 31px),20px) auto 2px}
+ #stage #scene #stageTransport .level{margin:clamp(5px,calc(6vh - 32px),24px) 0 0}
+ #stage.artOnly #scene #sleeve{grid-area:1/1/2/-1;width:clamp(60px,calc(100vh - var(--safe-top) - var(--safe-bottom) - 311px),min(100%,510px))}
+ #stage.artOnly #scene #meta{grid-area:2/1/3/-1}
+ #stage #scene .spread #meta{z-index:3}
+}
+@media(max-aspect-ratio:26/25) and (max-height:599px){
+ #stage #scene #stageTransport .level{display:none}
+ #stage #scene #stageTransport #stageControls{height:34px;margin:0 auto}
+ #stage.artOnly #scene #sleeve{width:min(100%,calc(100vh - var(--safe-top) - var(--safe-bottom) - 217px))}
+}
+/* Keep lyric layout warm and out of the transport's grid sizing. */
+@media(max-aspect-ratio:26/25){
+ #stage #scene .spread{--mini-edge:clamp(50px,min(19vw,10vh),118px)}
+ #stage:not(.artOnly) #scene #sleeve{width:var(--mini-edge)}
+ #stage #scene #versePanel{
+   display:flex;position:absolute;grid-area:1/1/3/-1;inset:var(--mini-edge) 0 0;height:auto;
+   will-change:auto
+ }
+ #stage.artOnly:not(.changing) #scene #versePanel{visibility:hidden;opacity:0;pointer-events:none}
+ #stage.artOnly:not(.changing) #scene #versePanel .lineText{visibility:hidden!important}
+}
+.netLine{display:flex;gap:12px;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.netLine span{color:var(--sub);text-align:right}
+#drawer .qlist{overflow-anchor:none}
+#drawer .qrow{height:49px}
+#stage .noWords{overflow:auto;gap:10px;justify-content:safe center;font-size:15px}
+#stage .noWords button{min-height:32px}
+/* Artwork is already diffused in the native surface. A second full compositor
+   pass here would delay the popover on high-density tablets. */
+body.nativeStage #stage.artOnly ~ #menu.compact{
+ -webkit-backdrop-filter:none;backdrop-filter:none;
+ background:linear-gradient(130deg,#ffffff1a,#ffffff05),#15132088
+}
+/* Reserve the system bars and tablet taskbar before sizing the landscape art.
+   Keep the last transport row inside the safe area in either lyric state. */
+@media(min-aspect-ratio:26/25) and (min-height:501px){
+ #stage #scene .spread{inset:50px 6% 16px;grid-template-columns:44% 49%;grid-template-rows:minmax(0,1fr);gap:7%;align-items:center}
+ #stage:not(.artOnly) #scene .spread{display:grid}
+ #stage.artOnly #scene .spread{display:flex;justify-content:center}
+ #stage #scene .spread #deck{display:block;width:min(100%,max(236px,48vh),490px);margin:auto}
+ #stage #scene #deck #sleeve{
+   width:min(100%,max(100px,calc(100vh - var(--safe-top) - var(--safe-bottom) - 281px)));
+   height:auto;max-width:none;margin:0 auto
+ }
+ #stage #scene #deck #meta{margin:clamp(5px,1.5vh,14px) 0 4px}
+ #stage #scene #stageTransport #stageControls{height:44px;margin:2px auto;width:100%}
+ #stage #scene #stageTransport .stageTime{margin:0}
+ #stage #scene #stageTransport .level{display:flex;height:36px;margin:2px 0 0}
+ #stage:not(.artOnly) #scene #versePanel{grid-area:1/2;min-height:0}
+}

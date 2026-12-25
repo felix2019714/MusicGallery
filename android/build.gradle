@@ -1,0 +1,8 @@
+buildscript {
+    repositories {
+        if (file('../.build/maven').isDirectory()) maven { url = uri('../.build/maven') }
+        google()
+        mavenCentral()
+    }
+    dependencies { classpath 'com.android.tools.build:gradle:8.2.0' }
+}

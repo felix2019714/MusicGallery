@@ -1,0 +1,10 @@
+pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+dependencyResolutionManagement {
+    repositories {
+        if (file('../.build/maven').isDirectory()) maven { url = uri('../.build/maven') }
+        mavenCentral()
+        google()
+    }
+}
+rootProject.name = 'MusicGallery'
+include ':app'
